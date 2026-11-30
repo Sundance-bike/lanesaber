@@ -1,0 +1,41 @@
+name: Remove en-gb from upload
+on:
+  push:
+    paths:
+      - .github/workflows/remove-en-gb.yml
+permissions:
+  contents: write
+jobs:
+  remove-en-gb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: Sundance-bike-patch-1
+      - name: Remove en-gb flag button and dictionary entry
+        run: |
+          python3 - <<'PY'
+          import re, pathlib
+          p = pathlib.Path("lanesaber-all-changes-live.html")
+          s = p.read_text(encoding="utf-8")
+          s, n1 = re.subn(r'<button class="flag-btn" role="tab" data-lang="en-gb"[^>]*>[^<]*</button>', '', s)
+          s, n2 = re.subn(r'"en-gb": \{[^}]*\},', '', s)
+          assert n1 == 1, f"flag button matches: {n1}"
+          assert n2 == 1, f"dictionary matches: {n2}"
+          assert "en-gb" not in s, "en-gb remains"
+          assert "LaneSabre" not in s, "LaneSabre remains"
+          assert s.count("colour") == 1, "expected only the live Easy Read colour line"
+          assert "Please read" in s
+          assert "LaneSaber is a bicycle visibility accessory" in s
+          pathlib.Path("index.html").write_text(s, encoding="utf-8")
+          p.unlink()
+          print(f"removed flag={n1} dict={n2}")
+          PY
+      - name: Commit corrected index.html
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Replace index.html with corrected upload without en-gb"
+          git push
