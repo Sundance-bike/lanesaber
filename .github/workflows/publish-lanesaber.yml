@@ -1,4 +1,4 @@
-name: Publish LaneSaber YouTube migration
+name: Publish LaneSaber site fix preview
 on:
   workflow_dispatch:
 permissions:
@@ -8,10 +8,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Replace index.html with migration file
+      - name: Replace index.html with approved preview file
         run: |
-          git mv lanesaber-youtube-migration.html index.html
+          git mv lanesaber-site-fix-preview.html index.html
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Publish updated LaneSaber website: YouTube embeds for Open Build, PartySaber, and How-To Steps 1-5"
+          git commit -m "Publish updated site: LaneSaber Open naming, Show us your Open Saber, Gallery with 7 photos, Story merged page, smaller mobile bottom buttons"
           git push
