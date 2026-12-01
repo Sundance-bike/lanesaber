@@ -36,6 +36,7 @@
   "description": "LaneSaber shows drivers what 3 feet looks like, in real time. Free DIY plans at lanesaber.org.",
   "url": "https://lanesaber.org/",
   "sameAs": [
+    "https://lanesaber.discourse.group/",
     "https://www.etsy.com/shop/LaneSaberLab",
     "https://www.instagram.com/sundancecyclist/",
     "https://bsky.app/profile/sundance.bikesky.social"
@@ -345,6 +346,15 @@
   .gallery-grid img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line)}
   .gallery-grid figcaption{font-size:15.5px;line-height:1.55;color:#dcd8cf;margin-top:10px}
   @media (max-width:640px){.gallery-grid{grid-template-columns:1fr}}
+  /* ---------- find a builder (unlisted page, no nav tab) ---------- */
+  .map-embed{margin-top:24px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
+  .map-embed iframe{display:block;width:100%;height:520px;border:0}
+  @media(max-width:640px){ .map-embed iframe{height:420px} }
+  .builder-list{display:grid;gap:20px;margin-top:24px}
+  @media(min-width:820px){ .builder-list{grid-template-columns:1fr 1fr} }
+  .builder-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .builder-card p{color:#dcd8cf;margin:8px 0 0}
+  .builder-card .city{color:var(--amber);font-weight:700}
 </style>
 </head>
 <body>
@@ -560,6 +570,7 @@
 
     <footer class="site"><div class="wrap">
       <div class="links">
+        <a href="https://lanesaber.discourse.group/" target="_blank" rel="noopener">LaneSaber forum</a>
         <a href="https://www.etsy.com/shop/LaneSaberLab" target="_blank" rel="noopener">Etsy, LaneSaberLab</a>
         <a href="https://www.instructables.com/LaneSaber" target="_blank" rel="noopener">Instructables build guide</a>
         <a href="https://www.instagram.com/reel/DbhFnKkRvJ_/" target="_blank" rel="noopener">Instagram video</a>
@@ -617,6 +628,8 @@
         </ol>
         <p class="note">Print file downloads are in prep and will be linked from this page. Nothing to download yet, check back.</p>
         <p style="margin-top:14px;color:#dcd8cf">The 3D print parts for LaneSaber Open were co-designed by <strong>Jesus Magdaleno</strong>. Follow his work and show him some appreciation on Instagram: <a href="https://www.instagram.com/jesus_magdaleno_guadalupe" target="_blank" rel="noopener">@jesus_magdaleno_guadalupe</a></p>
+        <p style="margin-top:20px;color:#dcd8cf">No printer nearby, or want help with a build? Local builders can print the parts and help you build one in your town.</p>
+        <p style="margin-top:14px"><button class="btn" data-goto="builders">Find a local builder near you</button></p>
       </article>
     </div>
 
@@ -665,6 +678,8 @@
         <li>No permission needed to build, remix, or sell locally.</li>
       </ul>
       <p class="muted" style="margin-top:12px">Build it in your town, for your riders. That is the point of Open.</p>
+      <p style="margin-top:16px;color:#dcd8cf">Share your build, ask questions, and meet other builders on the <a href="https://lanesaber.discourse.group/" target="_blank" rel="noopener">LaneSaber forum</a>.</p>
+      <p style="margin-top:14px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn ghost" href="https://lanesaber.discourse.group/" target="_blank" rel="noopener">LaneSaber forum</a> <button class="btn ghost" data-goto="builders">Find a local builder near you</button></p>
       <p style="margin-top:20px;color:#dcd8cf"><strong>Community guidelines</strong></p>
       <ul>
         <li>Build it.</li>
@@ -676,6 +691,53 @@
         <li>No selling the files.</li>
         <li>Check your mount before every ride.</li>
       </ul>
+    </article>
+
+    <footer class="site"><div class="wrap"><p class="note">Plans and print files are free. Kits and printed parts, in many configurations, are on <a href="https://www.etsy.com/shop/LaneSaberLab" target="_blank" rel="noopener">Etsy</a>.</p></div></footer>
+  </div>
+</div>
+
+<!-- ================= FIND A BUILDER (unlisted, no nav tab) ================= -->
+<div class="view" id="view-builders">
+  <div class="wrap">
+    <div class="pagehead">
+      <p class="kicker">Find a builder</p>
+      <h2>Find a local builder near you</h2>
+      <p class="big muted">LaneSaber is built locally, town by town. Find a builder near you on the map, or offer to build in your town so the next rider near you can find you.</p>
+      <p style="margin-top:16px"><button class="btn ghost" data-goto="build">Back to the Build page</button></p>
+    </div>
+
+    <div class="map-embed">
+      <iframe title="LaneSaber Builders map, showing builders by town" src="https://umap.openstreetmap.fr/en/map/lanesaber-builders_1492578?scaleControl=false&amp;miniMap=false&amp;scrollWheelZoom=true&amp;zoomControl=true&amp;editMode=disabled&amp;moreControl=true&amp;searchControl=null&amp;tilelayersControl=null&amp;embedControl=null&amp;datalayersControl=true&amp;onLoadPanel=none&amp;captionBar=false" loading="lazy" allowfullscreen allow="geolocation"></iframe>
+    </div>
+    <p class="note" style="margin-top:12px">Map: <a href="https://umap.openstreetmap.fr/en/map/lanesaber-builders_1492578" target="_blank" rel="noopener">LaneSaber Builders on uMap</a>. Builders are listed by town only, no home addresses.</p>
+
+    <div class="builder-list">
+      <article class="builder-card">
+        <h3>Abe Downey</h3>
+        <p class="city">Santa Cruz, CA</p>
+        <p>LaneSaber creator, builds in Santa Cruz.</p>
+      </article>
+      <article class="builder-card">
+        <h3>Jesus Magdaleno</h3>
+        <p class="city">Watsonville, CA</p>
+        <p>LaneSaber Open co-designer, 3D print parts.</p>
+      </article>
+    </div>
+
+    <article class="panel" style="margin-top:20px">
+      <h3>Build in your town</h3>
+      <p class="muted" style="margin-top:10px">Anyone can build, remix, and sell LaneSabers locally, no permission needed. Want to be listed here as a builder in your town? Register to build in your town on the forum, or send your town and what you build by email. Town only, no home addresses.</p>
+      <p style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px">
+        <a class="btn" href="https://lanesaber.discourse.group/c/find-a-builder/7" target="_blank" rel="noopener">Find a builder on the forum</a>
+        <a class="btn ghost" href="mailto:hello@lanesaber.org">Email hello@lanesaber.org</a>
+      </p>
+    </article>
+
+    <article class="panel" style="margin-top:20px">
+      <h3>Talk to other builders</h3>
+      <p class="muted" style="margin-top:10px">Share your build, ask how to mount or fix a LaneSaber, and meet builders in other towns on the LaneSaber forum.</p>
+      <p style="margin-top:14px"><a class="btn ghost" href="https://lanesaber.discourse.group/" target="_blank" rel="noopener">LaneSaber forum</a></p>
     </article>
 
     <footer class="site"><div class="wrap"><p class="note">Plans and print files are free. Kits and printed parts, in many configurations, are on <a href="https://www.etsy.com/shop/LaneSaberLab" target="_blank" rel="noopener">Etsy</a>.</p></div></footer>
@@ -1086,6 +1148,11 @@
           <h3>Etsy</h3>
           <p>LaneSaberLab, for kits, parts, and assembled LaneSabers.</p>
           <a class="btn" href="https://www.etsy.com/shop/LaneSaberLab" target="_blank" rel="noopener">Etsy, LaneSaberLab</a>
+        </article>
+        <article class="contact-card">
+          <h3>Forum</h3>
+          <p>Share your build, ask questions, and find a local builder near you.</p>
+          <a class="btn" href="https://lanesaber.discourse.group/" target="_blank" rel="noopener">LaneSaber forum</a>
         </article>
       </div>
     </section>
