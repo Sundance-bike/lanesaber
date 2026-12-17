@@ -1,0 +1,38 @@
+name: Update Jesus Magdaleno builder contact
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-contact:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Replace Jesus builder contact with email
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path('index.html')
+          text = path.read_text(encoding='utf-8')
+          old = '<p><strong>Contact:</strong> Instagram <a href="https://www.instagram.com/jesus_magdaleno_guadalupe" target="_blank" rel="noopener">@jesus_magdaleno_guadalupe</a></p>'
+          new = '<p><strong>Contact:</strong> <a href="mailto:jesuslanesaber@gmail.com">jesuslanesaber@gmail.com</a></p>'
+          count = text.count(old)
+          if count != 1:
+              raise SystemExit(f'Expected exactly 1 match, found {count}')
+          path.write_text(text.replace(old, new), encoding='utf-8')
+          print('Replaced Jesus Magdaleno builder contact with jesuslanesaber@gmail.com')
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --stat
+          git commit -m "Update Jesus Magdaleno builder contact email"
+          git push origin HEAD:main
