@@ -14,7 +14,7 @@ jobs:
       - name: Insert Instructables link and assembly video after Thingiverse badge
         run: |
           python3 <<'PY'
-          import pathlib, re, sys
+          import pathlib, sys
           p = pathlib.Path('index.html')
           s = p.read_text(encoding='utf-8')
           url = 'https://www.instructables.com/LaneSaber-Open-a-3-Foot-Passing-Communication-Tool'
@@ -22,31 +22,21 @@ jobs:
           if url in s:
               print('Instructables URL already present, count:', s.count(url))
               sys.exit(0)
-          anchors = list(re.finditer(r'<a\b[^>]*>.*?</a\s*>', s, re.I | re.S))
-          thing = [m for m in anchors if 'thingiverse.com/thing:7354255' in m.group(0)]
-          print('Thingiverse anchors:', len(thing))
-          for m in thing:
-              print('ANCHOR:', repr(m.group(0)[:600]))
-          cands = [m for m in thing if 'Print files free on Thingiverse' in m.group(0)]
-          if len(cands) != 1:
-              badge = [m for m in thing if 'badge' in m.group(0).lower()]
-              print('badge-class candidates:', len(badge))
-              if len(badge) == 1:
-                  cands = badge
-          assert len(cands) == 1, 'Expected exactly one Thingiverse badge anchor, found %d' % len(cands)
-          m = cands[0]
+          badge = '<p><span class="badge">Print files free on Thingiverse</span></p>'
+          print('badge count:', s.count(badge))
+          assert s.count(badge) == 1, 'Expected exactly one Thingiverse badge'
           insert = (
-              '<div class="instructables-open-guide" style="margin:18px 0;padding:18px;border:2px solid #f26522;border-radius:14px;background:#fff4ec;text-align:center">'
+              '\n        <div class="instructables-open-guide" style="margin:18px 0;padding:18px;border:2px solid #f26522;border-radius:14px;background:#fff4ec;text-align:center">'
               '<a href="' + url + '" target="_blank" rel="noopener" style="display:inline-block;background:#f26522;color:#fff;font-weight:700;font-size:1.15rem;line-height:1.35;padding:14px 20px;border-radius:10px;text-decoration:none">Build guide on Instructables: LaneSaber Open, print and assemble, free plans</a>'
-              '<p style="margin:16px 0 8px;font-weight:700">Assembly video</p>'
-              '<iframe src="https://www.instagram.com/reel/' + reel + '/embed/" title="LaneSaber Open assembly video on Instagram" width="400" height="480" style="max-width:100%;border:0;border-radius:12px;overflow:hidden" loading="lazy" allowfullscreen></iframe>'
-              '<p style="margin:8px 0 0"><a href="https://www.instagram.com/reel/' + reel + '/" target="_blank" rel="noopener">Watch the assembly video on Instagram</a></p>'
+              '<figure class="vid" style="margin:18px auto 0;max-width:420px"><div class="embed-card">'
+              '<iframe src="https://www.instagram.com/reel/' + reel + '/embed/" title="LaneSaber Open assembly video, on Instagram" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'
+              '<figcaption><strong>Assembly video.</strong> LaneSaber Open assembly. <a href="https://www.instagram.com/reel/' + reel + '/" target="_blank" rel="noopener">Watch on Instagram</a></figcaption></figure>'
               '</div>'
           )
-          new = s[:m.end()] + insert + s[m.end():]
-          assert url in new and reel in new
+          new = s.replace(badge, badge + insert, 1)
+          assert url in new and reel in new and new.count(badge) == 1
           p.write_text(new, encoding='utf-8')
-          print('Inserted Instructables guide and reel', reel, 'after badge anchor:', repr(m.group(0)[:300]))
+          print('Inserted Instructables guide and reel', reel, 'after Thingiverse badge')
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
