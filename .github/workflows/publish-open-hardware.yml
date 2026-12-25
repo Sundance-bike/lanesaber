@@ -1,0 +1,36 @@
+name: Publish LaneSaber Open hardware list
+on:
+  push:
+    paths:
+      - ".github/workflows/publish-open-hardware.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace hardware placeholder in index.html
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          p = Path("index.html")
+          s = p.read_text()
+          new = '<strong>LaneSaber Open hardware</strong><br>Printed parts: T Detent, Bracket, Rotating Arm. Print strong, about 330g PLA per base.<ul><li>2x <a href="https://analogcycles.com/products/m5-m6-stainless-bolts" target="_blank" rel="noopener">M5 x 35mm stainless bolts</a>, pole clamp. <a href="https://www.amazon.com/dp/B0DFWW9DZK/ref=cm_sw_r_cso_cp_apin_dp_XKAXG6HN1V7XRJKECV9D" target="_blank" rel="noopener">Assortment example with 10x M5x35</a></li><li>2x M5 stainless Nylock nuts, pole clamp</li><li>1x <a href="https://www.fastenal.com/product/details/11115221" target="_blank" rel="noopener">8mm shoulder bolt x 40mm, M6 thread, stainless, pivot</a>. <a href="https://www.lowes.com/pd/Unique-Bargains-4pcs-304-Stainless-Steel-Shoulder-Bolt-8mm-Shoulder-Dia-40mm-Shoulder-Length-M6x1-Thread-Hex-Socket-Shoulder-Bolts-for-Hydraulic-Injection-Molding-Machinery-Industries/5022627680" target="_blank" rel="noopener">4-pack example</a></li><li>1x M6 Nylock nut, end of shoulder bolt</li><li>1x <a href="https://a.co/d/02EHrRIj" target="_blank" rel="noopener">uxcell blue compression spring, 3/8 in OD x 1 in, light load</a></li></ul>Local hardware bins beat assortments for one or two. Check the spec before buying, listings change.'
+          pattern = re.compile(r'(<li[^>]*>)(?:(?!</li>).)*?LaneSaber Open hardware:(?:(?!</li>).)*?</li>', re.S)
+          matches = list(pattern.finditer(s))
+          assert len(matches) == 1, f"expected 1 placeholder, found {len(matches)}"
+          assert "List coming" in matches[0].group(0)
+          s2 = pattern.sub(lambda m: m.group(1) + new + "</li>", s, count=1)
+          assert s2 != s and "List coming" not in s2
+          p.write_text(s2)
+          print("Hardware list inserted")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/publish-open-hardware.yml
+          git add index.html
+          git commit -m "Publish LaneSaber Open hardware list"
+          git push
